@@ -1,0 +1,324 @@
+{
+  "status": "PASS",
+  "python": "3.12.2",
+  "platform": "macOS-26.7.4-arm64-arm-64bit",
+  "runtime_kind": "installed dispatcher processes and trusted function workers",
+  "checks": {
+    "queued_before_restart": true,
+    "invalid_rejected": true,
+    "running_cancel_requested": true,
+    "concurrent_workers_bounded": true,
+    "separate_worker_processes": true,
+    "expected_first_outcomes": true,
+    "explicit_retry_requested": true,
+    "stable_replay": true,
+    "nothing_redelivered": true,
+    "integer_summary": true,
+    "version_specific_results": true,
+    "generated_checksum": true,
+    "failed_then_retried": true,
+    "timeout_and_cancellation_reaped": true,
+    "restart_history": true,
+    "separate_attempt_counts": true
+  },
+  "cleanup": {
+    "all_workers_waited": true,
+    "dispatcher_reaped": true,
+    "queue_drained": true,
+    "scratch_removed": true
+  },
+  "first_dispatch": {
+    "dispatcher_pid": 62765,
+    "interrupted": 0,
+    "peak_workers": 2,
+    "active_after": 0,
+    "receipts": [
+      {
+        "request_id": "totals",
+        "attempt": 1,
+        "state": "succeeded",
+        "pid": 62767,
+        "exit_code": 0
+      },
+      {
+        "request_id": "stop",
+        "attempt": 1,
+        "state": "cancelled",
+        "pid": 62766,
+        "exit_code": -15
+      },
+      {
+        "request_id": "slow",
+        "attempt": 1,
+        "state": "timed_out",
+        "pid": 62769,
+        "exit_code": -14
+      },
+      {
+        "request_id": "retry",
+        "attempt": 1,
+        "state": "failed",
+        "pid": 62770,
+        "exit_code": 23
+      },
+      {
+        "request_id": "first",
+        "attempt": 1,
+        "state": "succeeded",
+        "pid": 62771,
+        "exit_code": 0
+      },
+      {
+        "request_id": "second",
+        "attempt": 1,
+        "state": "succeeded",
+        "pid": 62772,
+        "exit_code": 0
+      },
+      {
+        "request_id": "bytes",
+        "attempt": 1,
+        "state": "succeeded",
+        "pid": 62773,
+        "exit_code": 0
+      }
+    ]
+  },
+  "retry_dispatch": {
+    "dispatcher_pid": 62775,
+    "interrupted": 0,
+    "peak_workers": 1,
+    "active_after": 0,
+    "receipts": [
+      {
+        "request_id": "retry",
+        "attempt": 2,
+        "state": "succeeded",
+        "pid": 62776,
+        "exit_code": 0
+      }
+    ]
+  },
+  "history": {
+    "totals": {
+      "request_id": "totals",
+      "fingerprint": "9ecce50a50842a0e90c037d535a5d350f74548ea50532aec0639b1f448cfec84",
+      "state": "succeeded",
+      "attempts": 1,
+      "cancel": 0,
+      "submitted_ns": 1798511654831728000,
+      "function": "summary",
+      "version": 1,
+      "deadline_ms": 2000,
+      "receipts": [
+        {
+          "request_id": "totals",
+          "number": 1,
+          "state": "succeeded",
+          "started_ns": 1798511655086421000,
+          "finished_ns": 1798511655257238000,
+          "pid": 62767,
+          "exit_code": 0,
+          "elapsed_ms": 170.11983296833932,
+          "result": {
+            "total_cents": 107,
+            "count": 3
+          },
+          "reason": null
+        }
+      ]
+    },
+    "stop": {
+      "request_id": "stop",
+      "fingerprint": "9c6b904060261f4463b48c5b5a8709f28eaa0a9efc7f50492b82abe73dcd7356",
+      "state": "cancelled",
+      "attempts": 1,
+      "cancel": 1,
+      "submitted_ns": 1798511654972191000,
+      "function": "delay",
+      "version": 1,
+      "deadline_ms": 4000,
+      "receipts": [
+        {
+          "request_id": "stop",
+          "number": 1,
+          "state": "cancelled",
+          "started_ns": 1798511655084184000,
+          "finished_ns": 1798511655373812000,
+          "pid": 62766,
+          "exit_code": -15,
+          "elapsed_ms": 288.7468340341002,
+          "result": null,
+          "reason": "operator request"
+        }
+      ]
+    },
+    "slow": {
+      "request_id": "slow",
+      "fingerprint": "e4b1fe1358045da135884a5bd6c5b15f74d1efa77be64f9608036405093f2606",
+      "state": "timed_out",
+      "attempts": 1,
+      "cancel": 0,
+      "submitted_ns": 1798511654972992000,
+      "function": "delay",
+      "version": 1,
+      "deadline_ms": 75,
+      "receipts": [
+        {
+          "request_id": "slow",
+          "number": 1,
+          "state": "timed_out",
+          "started_ns": 1798511655258293000,
+          "finished_ns": 1798511655447234000,
+          "pid": 62769,
+          "exit_code": -14,
+          "elapsed_ms": 187.85374984145164,
+          "result": null,
+          "reason": "execution deadline"
+        }
+      ]
+    },
+    "retry": {
+      "request_id": "retry",
+      "fingerprint": "56ae59259cbd352165920cb172bb0f349cfd5881893655b90c5e167caa1f942e",
+      "state": "succeeded",
+      "attempts": 2,
+      "cancel": 0,
+      "submitted_ns": 1798511654973514000,
+      "function": "transient",
+      "version": 1,
+      "deadline_ms": 2000,
+      "receipts": [
+        {
+          "request_id": "retry",
+          "number": 1,
+          "state": "failed",
+          "started_ns": 1798511655375300000,
+          "finished_ns": 1798511655503174000,
+          "pid": 62770,
+          "exit_code": 23,
+          "elapsed_ms": 126.12816598266363,
+          "result": null,
+          "reason": "worker exit"
+        },
+        {
+          "request_id": "retry",
+          "number": 2,
+          "state": "succeeded",
+          "started_ns": 1798511655945081000,
+          "finished_ns": 1798511656065671000,
+          "pid": 62776,
+          "exit_code": 0,
+          "elapsed_ms": 119.63512492366135,
+          "result": {
+            "total_cents": 75,
+            "count": 2
+          },
+          "reason": null
+        }
+      ]
+    },
+    "first": {
+      "request_id": "first",
+      "fingerprint": "2e66d23d9b9014c52fef2cd764e0d07a03e6b1270fc45a6f7879bd3930c47dba",
+      "state": "succeeded",
+      "attempts": 1,
+      "cancel": 0,
+      "submitted_ns": 1798511654973999000,
+      "function": "text",
+      "version": 1,
+      "deadline_ms": 2000,
+      "receipts": [
+        {
+          "request_id": "first",
+          "number": 1,
+          "state": "succeeded",
+          "started_ns": 1798511655448237000,
+          "finished_ns": 1798511655582520000,
+          "pid": 62771,
+          "exit_code": 0,
+          "elapsed_ms": 133.69749998673797,
+          "result": {
+            "characters": 4,
+            "words": 1
+          },
+          "reason": null
+        }
+      ]
+    },
+    "second": {
+      "request_id": "second",
+      "fingerprint": "dc2b80f4f22cef43d10bb47fea33ad31b8d03bc89a1f91ec08c1c22e9d126656",
+      "state": "succeeded",
+      "attempts": 1,
+      "cancel": 0,
+      "submitted_ns": 1798511654974745000,
+      "function": "text",
+      "version": 2,
+      "deadline_ms": 2000,
+      "receipts": [
+        {
+          "request_id": "second",
+          "number": 1,
+          "state": "succeeded",
+          "started_ns": 1798511655504071000,
+          "finished_ns": 1798511655635710000,
+          "pid": 62772,
+          "exit_code": 0,
+          "elapsed_ms": 131.10075006261468,
+          "result": {
+            "characters": 4,
+            "words": 1,
+            "utf8_bytes": 5
+          },
+          "reason": null
+        }
+      ]
+    },
+    "bytes": {
+      "request_id": "bytes",
+      "fingerprint": "3ab3b7da133c4035294b6eff3756dfda0c44470c648f68d58ca7d2fe26073282",
+      "state": "succeeded",
+      "attempts": 1,
+      "cancel": 0,
+      "submitted_ns": 1798511654975260000,
+      "function": "checksum",
+      "version": 1,
+      "deadline_ms": 2000,
+      "receipts": [
+        {
+          "request_id": "bytes",
+          "number": 1,
+          "state": "succeeded",
+          "started_ns": 1798511655583540000,
+          "finished_ns": 1798511655707466000,
+          "pid": 62773,
+          "exit_code": 0,
+          "elapsed_ms": 123.28900001011789,
+          "result": {
+            "sha256": "4bb06f8e4e3a7715d201d573d0aa423762e55dabd61a2c02278fa56cc6d294e0"
+          },
+          "reason": null
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "invocations": 7,
+    "invocation_states": {
+      "succeeded": 5,
+      "cancelled": 1,
+      "timed_out": 1
+    },
+    "attempts": 8,
+    "attempt_states": {
+      "cancelled": 1,
+      "succeeded": 5,
+      "timed_out": 1,
+      "failed": 1
+    },
+    "measured_attempts": 8,
+    "mean_attempt_ms": 160.07136972621083
+  },
+  "observed_seconds": 1.8166526660788804
+}
